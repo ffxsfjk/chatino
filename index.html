@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چتینو</title>
+<style>
+body{margin:0;background:#f3f2fa;font-family:Tahoma;text-align:center}
+header{background:#6555df;color:white;padding:25px}
+h1{margin:0}
+main{padding:20px}
+.card{background:white;padding:20px;border-radius:18px;margin-top:25px}
+input{width:90%;padding:14px;border:1px solid #ddd;border-radius:10px;margin:12px 0;font-size:16px}
+button{background:#6555df;color:white;border:0;border-radius:10px;padding:14px;width:100%;font-size:16px}
+.chat{background:white;padding:18px;border-radius:14px;margin:12px 0}
+#home{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>💜 چتینو</h1>
+<p>دوستی و گفتگو در یک جا</p>
+</header>
+<main>
+<div class="card" id="login">
+<h2>خوش آمدی</h2>
+<p>شماره موبایلت را وارد کن</p>
+<input id="phone" type="tel" placeholder="شماره موبایل">
+<button onclick="login()">ورود به چتینو</button>
+</div>
+<div id="home">
+<h2>گفتگوهای من 💬</h2>
+<div class="chat">👤 دوست من</div>
+<div class="chat">💜 گفتگوی جدید</div>
+</div>
+</main>
+<script>
+function login(){
+let p=document.getElementById('phone').value;
+if(p.length<10){alert('شماره را درست وارد کن');return;}
+document.getElementById('login').style.display='none';
+document.getElementById('home').style.display='block';
+}
+</script>
+</body>
+</html>
