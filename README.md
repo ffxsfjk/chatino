@@ -1,2 +1,42 @@
-# chatino
-برنامه چتینو_پیام رسان فارسی
+
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+
+  function signedIn() {
+   return request.auth != null;
+  }
+
+  match /users/{uid} {
+   allow read: if signedIn();
+
+   allow create: if signedIn()
+     && request.auth.uid == uid;
+
+   allow update: if signedIn()
+     && request.auth.uid == uid;
+
+   allow delete: if false;
+  }
+
+  match /chats/{chatId} {
+   allow read, create, update: if signedIn()
+     && request.auth.uid in request.resource.data.members;
+
+   match /messages/{messageId} {
+    allow read: if signedIn()
+      && request.auth.uid in
+      get(/databases/$(database)/documents/chats/$(chatId)).data.members;
+
+    allow create: if signedIn()
+      && request.resource.data.senderId == request.auth.uid
+      && request.auth.uid in
+      get(/databases/$(database)/documents/chats/$(chatId)).data.members
+      && request.resource.data.text is string
+      && request.resource.data.text.size() <= 4000;
+
+    allow update, delete: if false;
+   }
+  }
+ }
+}
